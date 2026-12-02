@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HỒ SƠ 09</title>
+<style>
+body {
+    margin: 0;
+    background: #050708;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+}
+h1 {
+    color: #c62828;
+    margin-top: 60px;
+}
+p {
+    color: #aaa;
+}
+button {
+    background: #8b1717;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    margin-top: 30px;
+    border-radius: 5px;
+}
+#game {
+    margin: 30px auto;
+    width: 90%;
+    max-width: 600px;
+    height: 300px;
+    background: linear-gradient(#111,#292929);
+    border: 2px solid #6b1717;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+<body>
+
+<h1>HỒ SƠ 09</h1>
+<p>HỆ THỐNG NGHIÊN CỨU BÍ MẬT</p>
+
+<div id="game">
+    <p id="message">BẠN ĐÃ TỈNH DẬY...</p>
+</div>
+
+<button onclick="startGame()">BẮT ĐẦU</button>
+
+<script>
+function startGame() {
+    document.getElementById("message").innerHTML =
+    "ĐỪNG QUAY ĐẦU LẠI...";
+}
+</script>
+
+</body>
+</html>
