@@ -3,43 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>HỒ SƠ 09</title>
+
 <style>
 body {
     margin: 0;
-    background: #050708;
+    background: #030506;
     color: white;
     font-family: Arial;
     text-align: center;
 }
+
 h1 {
     color: #c62828;
-    margin-top: 60px;
+    margin-top: 70px;
+    font-size: 42px;
+    letter-spacing: 8px;
+    text-shadow: 0 0 15px red;
 }
+
 p {
-    color: #aaa;
+    color: #888;
+    letter-spacing: 3px;
 }
+
 button {
-    background: #8b1717;
-    color: white;
-    border: none;
-    padding: 15px 30px;
-    font-size: 18px;
-    margin-top: 30px;
-    border-radius: 5px;
-}
-#game {
-    margin: 30px auto;
-    width: 90%;
-    max-width: 600px;
-    height: 300px;
-    background: linear-gradient(#111,#292929);
-    border: 2px solid #6b1717;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-    button {
     background: #160606;
     color: #ff3333;
     border: 1px solid #8b0000;
@@ -55,32 +44,157 @@ button:hover {
     color: white;
 }
 
+#game {
+    margin: 40px auto;
+    width: 90%;
+    max-width: 600px;
+    height: 300px;
+    background: linear-gradient(#080808,#242424);
+    border: 2px solid #6b1717;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow: 0 0 25px #300000;
+}
+
 #message {
-    color: red;
-    margin-top: 25px;
+    color: #ff3333;
     font-size: 18px;
     letter-spacing: 2px;
+    padding: 15px;
 }
+
+.hidden {
+    display: none !important;
+}
+
+#gameScreen {
+    display: none;
+}
+
+#gameScreen h2 {
+    color: #c62828;
+    letter-spacing: 4px;
+}
+
+#story {
+    color: #ccc;
+    line-height: 2;
+    letter-spacing: 1px;
+    padding: 15px;
+}
+
 </style>
 </head>
+
 <body>
 
-<h1>HỒ SƠ 09</h1>
-<p>HỆ THỐNG NGHIÊN CỨU BÍ MẬT</p>
-<button onclick="startGame()">BẮT ĐẦU</button>
+<div id="menu">
 
-<p id="message"></p>
+<h1>HỒ SƠ 09</h1>
+
+<p>HỆ THỐNG NGHIÊN CỨU BÍ MẬT</p>
+
 <div id="game">
-    <p id="message">BẠN ĐÃ TỈNH DẬY...</p>
+    <p>HỆ THỐNG ĐANG NGOẠI TUYẾN...</p>
 </div>
 
 <button onclick="startGame()">BẮT ĐẦU</button>
 
+</div>
+
+
+<div id="gameScreen">
+
+<h2>PHÒNG THÍ NGHIỆM 09</h2>
+
+<div id="game">
+
+<p id="story">
+Bạn từ từ mở mắt...<br>
+<br>
+Đầu đau như búa bổ.<br>
+<br>
+Một tiếng còi báo động vang lên từ xa.
+</p>
+
+</div>
+
+<p id="message">ĐỪNG QUAY ĐẦU LẠI...</p>
+
+<button onclick="nextScene()">TIẾP TỤC</button>
+
+</div>
+
+
 <script>
+
+let scene = 0;
+
 function startGame() {
-    document.getElementById("message").innerHTML =
-    "ĐỪNG QUAY ĐẦU LẠI...";
+
+    document.getElementById("menu").style.display = "none";
+
+    document.getElementById("gameScreen").style.display = "block";
+
 }
+
+function nextScene() {
+
+    scene++;
+
+    const story = document.getElementById("story");
+    const message = document.getElementById("message");
+
+    if (scene === 1) {
+
+        story.innerHTML =
+        "Bạn đang nằm trên một chiếc giường sắt lạnh lẽo.<br><br>" +
+        "Ánh đèn đỏ nhấp nháy trên trần nhà.<br><br>" +
+        "Một giọng nói phát ra từ chiếc loa:<br><br>" +
+        '"Đối tượng 09 đã tỉnh lại..."';
+
+        message.innerHTML = "BẠN KHÔNG NÊN Ở ĐÂY.";
+
+    }
+
+    else if (scene === 2) {
+
+        story.innerHTML =
+        "Cánh cửa phòng thí nghiệm đang mở hé.<br><br>" +
+        "Bên ngoài là một hành lang tối om.<br><br>" +
+        "Bạn nghe thấy tiếng bước chân.";
+
+        message.innerHTML = "CÓ THỨ GÌ ĐÓ ĐANG ĐẾN...";
+
+    }
+
+    else if (scene === 3) {
+
+        story.innerHTML =
+        "Đèn hành lang đột nhiên tắt ngấm.<br><br>" +
+        "Một bóng người xuất hiện ở cuối hành lang.<br><br>" +
+        "Nó đang nhìn thẳng về phía bạn.";
+
+        message.innerHTML = "CHẠY ĐI!";
+
+    }
+
+    else {
+
+        story.innerHTML =
+        "HẾT PHẦN DEMO.<br><br>" +
+        "NHƯNG CÂU CHUYỆN CHỈ MỚI BẮT ĐẦU...";
+
+        message.innerHTML = "HỒ SƠ 09";
+
+        document.querySelector("#gameScreen button").style.display = "none";
+
+    }
+
+}
+
 </script>
 
 </body>
